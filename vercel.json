@@ -2,14 +2,14 @@
     "version": 2,
     "builds": [
         {
-            "src": "dist/gateway/index.js", 
+            "src": "src/gateway/index.ts", 
             "use": "@vercel/node"
         }
     ],
     "routes": [
         {
             "src": "/(.*)",
-            "dest": "/dist/gateway/index.js"
+            "dest": "/src/gateway/index.ts"
         }
     ]
 }
