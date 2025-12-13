@@ -1,191 +1,325 @@
+<div align="center">
+
 # Teyvat API
 
-An open-source REST API providing structured data on Genshin Impact characters and artifact sets, built with TypeScript and Express for developers to integrate Teyvat's world into their apps.
+[![Node.js](https://img.shields.io/badge/Node.js-20.x-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/) [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![Express](https://img.shields.io/badge/Express-5.x-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/) [![MongoDB](https://img.shields.io/badge/MongoDB-7.x-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/) [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
+
+An open-source REST API providing comprehensive structured data on Genshin Impact characters and artifact sets. Built with TypeScript and Express for developers who want to integrate Teyvat's world into their applications.
+
+[Getting Started](#getting-started) • [API Reference](#api-endpoints) • [Examples](#usage-examples) • [Contributing](CONTRIBUTING.md)
+
+</div>
+
+---
 
 > **Disclaimer**  
-> "Genshin Impact", "Teyvat", and all related names, logos, and assets are trademarks or registered trademarks of HoYoverse / Cognosphere.  
-> This project is a community-made tool and has no official affiliation with HoYoverse. All data is fan-curated and open-source.
+> "Genshin Impact", "Teyvat", and all related names, logos, and assets are trademarks or registered trademarks of **HoYoverse / Cognosphere**.  
+> This project is a community-made tool and has **no official affiliation** with HoYoverse. All data is fan-curated and open-source.
 
-## Features
+---
 
-- **RESTful Design**: Standard HTTP methods (GET, POST, PUT, DELETE) with consistent JSON responses.
-- **Pagination & Filtering**: Handle large datasets with query params like `?page=1&limit=10&rarity=5`.
-- **Search & Sorting**: Full-text search on names/descriptions, sortable by fields like `rarity` or `region`.
-- **Authentication**: tokens-based auth for protected routes; API keys for public reads to manage rate limits.
-- **Rate Limiting & Security**: Built-in protection with validation, CORS, and configurable limits (e.g., 100 requests per 15 minutes).
+## Why Teyvat API?
 
-For full documentation and examples, see the [official docs website](https://docs.teyvatapi.xyz/).
+Build your Genshin Impact apps faster with our battle-tested API:
 
-## Prerequisites
+| Feature                    | Description                                                     |
+| -------------------------- | --------------------------------------------------------------- |
+| **RESTful Design**         | Standard HTTP methods with consistent JSON responses            |
+| **Pagination & Filtering** | Handle large datasets with `?page=1&limit=10&rarity=5`          |
+| **Big Data Support**       | Efficient handling of large datasets                            |
+| **Dual Authentication**    | Token-based authentication for users, API keys for applications |
+| **High Performance**       | Caching, compression, optimized queries                         |
+| **High Security**          | Rate limiting, input validation, Helmet.js, CORS                |
+| **Observability**          | Structured logging and health checks                            |
 
-- **Git**: For cloning the repo.
-- **Node.js**: Version 18 or higher (download from [nodejs.org](https://nodejs.org)).
-- **MongoDB**: Local instance or Atlas cloud database (get URI from [mongodb.com](https://www.mongodb.com/try/download/community)).
-- **Environment Variables**: Copy `.env.example` to `.env` and fill in keys like `MONGODB_URI`, `JWT_SECRET`, etc.
+---
 
-## Installation & Setup
+## Getting Started
 
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/fraxcco/teyvat-api.git
-   cd teyvat-api
-   ```
+### Prerequisites
 
-2. **Install Dependencies**:
-   ```bash
-   npm install
-   ```
+| Requirement | Version | Notes                                           |
+| ----------- | ------- | ----------------------------------------------- |
+| **Node.js** | 20.x+   | [Download](https://nodejs.org/)                 |
+| **MongoDB** | 7.x+    | Local or [Atlas](https://www.mongodb.com/atlas) |
+| **Redis**   | 7.x+    | Optional, for caching                           |
+| **Git**     | Latest  | For cloning                                     |
 
-3. **Configure Environment**:
-   - Create a `.env` file in the root directory.
-   - Set at minimum:
-     ```
-     NODE_ENV=development
-     PORT=3000
-     MONGODB_URI=mongodb://localhost:27017/teyvat
-     JWT_SECRET=your-super-secret-key-here
-     API_VERSION=/v1
-     ```
-   - Adjust for your MongoDB setup.
-
-4. **Run the Server**:
-   - For development (with hot reload):
-     ```bash
-     npm run dev
-     ```
-   - For production:
-     ```bash
-     npm run build
-     npm start
-     ```
-   - Server starts on `http://localhost:3000` (check console for confirmation).
-
-5. **Verify Setup**:
-   - Ping the health endpoint:
-     ```bash
-     curl http://localhost:3000/v1/health
-     ```
-     Expected: `{"success": true, "data": {"status": "OK", ...}}`
-
-## Usage
-
-### Quick Start
-Register an account, create an API key, and fetch data:
+### Quick Installation
 
 ```bash
-# Register
-curl -X POST http://localhost:3000/v1/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"username": "testuser", "email": "test@example.com", "password": "SecurePass123"}'
+# 1. Clone the repository
+git clone https://github.com/fraxcco/teyvat-api-backend.git
+cd teyvat-api-backend
 
-# Login (get tokens)
-curl -X POST http://localhost:3000/v1/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"email": "test@example.com", "password": "SecurePass123"}'
+# 2. Install dependencies
+npm install
 
-# Create API key (use accessToken from login)
-curl -X POST http://localhost:3000/api/v1/auth/apikeys \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"label": "My Key"}'
+# 3. Configure environment
+cp .env.example .env
 
-# Fetch characters (use API key)
-curl "http://localhost:3000/v1/characters?limit=5" \
-  -H "X-API-Key: YOUR_API_KEY"
+# 4. Start development server
+npm run dev
 ```
 
-### JavaScript Example
-```javascript
-// Fetch character details
-fetch("http://localhost:3000/v1/characters/diluc", {
-  headers: { "X-API-Key": "YOUR_API_KEY" }
-})
-  .then(res => res.json())
-  .then(data => console.log(data.data));
+The API will be running at `http://localhost:3000` 🎉
 
-// Fetch artifacts with filters
-fetch("http://localhost:3000/v1/artifacts?region=Mondstadt&rarity=5", {
-  headers: { "X-API-Key": "YOUR_API_KEY" }
-})
-  .then(res => res.json())
-  .then(data => console.log(data.data));
+### Environment Configuration
+
+Create a `.env` file with the following variables:
+
+```env
+# Server
+PORT=
+NODE_ENV=
+
+# Database
+MONGO_URL=
+REDIS_URL=
+
+# MongoDB Settings
+MONGO_POOL_MIN=
+MONGO_POOL_MAX=
+MONGO_TIMEOUT_SOCKET=
+MONGO_TIMEOUT_SERVER_SELECTION=
+
+## JWT Authentication
+JWT_SECRET=
+REFRESH_TOKEN_SECRET=
+
+## JWT Tokens Expiry
+ACCESS_TOKEN_EXPIRY=
+REFRESH_TOKEN_EXPIRY=
+
+## Bcrypt Rounds
+BCRYPT_ROUNDS=
+
+# Pagination
+DEFAULT_PAGE=
+DEFAULT_LIMIT=
+
+# Cache TTL
+CACHE_TTL_ASSET=
+CACHE_TTL_CHARACTER=
+CACHE_TTL_ARTIFACT=
+
+# Rate Limiting
+RATE_LIMIT_GENERAL_WINDOW_MS=
+RATE_LIMIT_GENERAL_MAX_REQUESTS=
+RATE_LIMIT_AUTH_WINDOW_MS=
+RATE_LIMIT_AUTH_MAX_REQUESTS=
+
+# HTTP Settings
+HTTP_BODY_SIZE_LIMIT=
+HTTP_COMPRESSION_LEVEL=
+HTTP_COMPRESSION_THRESHOLD=
+
+# CORS
+CORS_ORIGIN=
+CORS_METHODS=
+CORS_EXPOSED_HEADERS=
+CORS_ALLOWED_HEADERS=
+CORS_CREDENTIALS=
+CORS_MAX_AGE=
+
+# API KEY
+API_KEY=
+```
+
+### Verify Installation
+
+```bash
+curl http://localhost:3000/health
+```
+
+Expected response:
+
+```json
+{
+    "status": "healthy",
+    "timestamp": "2025-01-01T00:00:00.000Z",
+    "services": {
+        "database": "connected",
+        "cache": "connected"
+    }
+}
+```
+
+---
+
+## Usage Examples
+
+### Quick Start with cURL
+
+```bash
+# Register a new account
+curl -X POST http://localhost:3000/v1/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "traveler",
+    "email": "traveler@teyvat.com",
+    "password": "SecurePassword123"
+  }'
+
+# Login and get tokens
+curl -X POST http://localhost:3000/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "traveler@teyvat.com",
+    "password": "SecurePassword123"
+  }'
+
+# Fetch all characters (with API key)
+curl "http://localhost:3000/v1/characters" \
+  -H "x-api-key: YOUR_API_KEY"
+
+# Fetch a specific character
+curl "http://localhost:3000/v1/characters/diluc" \
+  -H "x-api-key: YOUR_API_KEY"
+
+# Filter characters by element and rarity
+curl "http://localhost:3000/v1/characters?element=Pyro&rarity=5&limit=10" \
+  -H "x-api-key: YOUR_API_KEY"
+```
+
+### JavaScript / TypeScript
+
+```javascript
+// Using fetch API
+const API_KEY = "your-api-key";
+const BASE_URL = "http://localhost:3000/v1";
+
+// Get all 5-star Pyro characters
+const response = await fetch(`${BASE_URL}/characters?element=Pyro&rarity=5`, { headers: { "x-api-key": API_KEY } });
+
+const { success, data, meta } = await response.json();
+
+console.log(`Found ${meta.total} characters`);
+data.forEach((char) => console.log(char.name));
 ```
 
 ### Response Format
+
 All responses follow a consistent structure:
+
 ```json
 {
-  "success": true,
-  "data": { /* payload */ },
-  "pagination": { /* if applicable */ }
+    "success": true,
+    "status": 200,
+    "data": {
+        /* payload */
+    },
+    "meta": {
+        "total": 100,
+        "page": 1,
+        "limit": 20,
+        "totalPages": 5
+    }
 }
 ```
-Errors include `"success": false` with a message and status code.
 
-## API Endpoints Overview
+Error responses:
 
-### General
-| Method | Route          | Description          | Auth |
-|--------|----------------|----------------------|------|
-| GET    | /health        | Service health check | No   |
+```json
+{
+    "success": false,
+    "status": 400,
+    "message": "Validation error: Invalid element"
+}
+```
+
+---
+
+## API Endpoints
+
+### Health & Monitoring
+
+| Method | Endpoint   | Description          | Auth |
+| ------ | ---------- | -------------------- | ---- |
+| `GET`  | `/health`  | Service health check | ❌   |
 
 ### Authentication
-| Method | Route                     | Description                      | Auth |
-|--------|---------------------------|----------------------------------|------|
-| POST   | /v1/auth/register     | Register user, returns tokens.   | No   |
-| POST   | /v1/auth/login        | Sign in, returns tokens.         | No   |
-| POST   | /v1/auth/refresh      | Rotate tokens.                   | No   |
-| POST   | /v1/auth/logout       | Revoke refresh token.            | No   |
-| PUT    | /v1/auth/change-password | Change password.              | Yes  |
-| POST   | /v1/auth/apikeys      | Create API key.                  | Yes  |
-| GET    | /v1/auth/apikeys      | List API keys.                   | Yes  |
-| DELETE | /v1/auth/apikeys      | Revoke API key.                  | Yes  |
 
-### Users
-| Method | Route              | Description              | Auth |
-|--------|--------------------|--------------------------|------|
-| GET    | /v1/users/me   | Current user profile.    | Yes  |
-| PUT    | /v1/users/me   | Update profile.          | Yes  |
-| GET    | /v1/users      | List all users.          | Yes (admin) |
-| GET    | /v1/users/:id  | User details by ID.      | Yes (admin) |
+| Method | Endpoint            | Description           | Auth |
+| ------ | ------------------- | --------------------- | ---- |
+| `POST` | `/v1/auth/register` | Register new user     | ❌   |
+| `POST` | `/v1/auth/login`    | Login, returns tokens | ❌   |
+| `POST` | `/v1/auth/refresh`  | Refresh access token  | ❌   |
+| `POST` | `/v1/auth/logout`   | Revoke refresh token  | ❌   |
 
 ### Characters
-| Method | Route                    | Description                          | Auth |
-|--------|--------------------------|--------------------------------------|------|
-| GET    | /v1/characters       | List with filters/pagination.        | No   |
-| GET    | /v1/characters/:id   | Details by ID.                       | No   |
-| POST   | /v1/characters       | Create character.                    | Yes (admin) |
-| PUT    | /v1/characters/:id   | Update character.                    | Yes (admin) |
-| DELETE | /v1/characters/:id   | Delete character.                    | Yes (admin) |
 
-Supported query params: `name`, `rarity`, `region`, `element`, `weaponType`, `releaseDate`, `versionAdded`, `page`, `limit`, `sortBy`, `sortOrder`.
+| Method | Endpoint             | Description         | Auth |
+| ------ | -------------------- | ------------------- | ---- |
+| `GET`  | `/v1/characters`     | List all characters | 🔑   |
+| `GET`  | `/v1/characters/:id` | Get character by ID | 🔑   |
+
+**Query Parameters:**
+
+| Parameter   | Type    | Description            | Example             |
+| ----------- | ------- | ---------------------- | ------------------- |
+| `page`      | number  | Page number (1-1000)   | `?page=2`           |
+| `limit`     | number  | Items per page (1-100) | `?limit=10`         |
+| `element`   | string  | Filter by element      | `?element=Pyro`     |
+| `weapon`    | string  | Filter by weapon type  | `?weapon=Sword`     |
+| `region`    | string  | Filter by region       | `?region=Mondstadt` |
+| `rarity`    | number  | Filter by rarity (4-5) | `?rarity=5`         |
+| `sortBy`    | string  | Sort field             | `?sortBy=name`      |
+| `sortOrder` | string  | Sort order (asc/desc)  | `?sortOrder=desc`   |
+| `details`   | boolean | Include full details   | `?details=true`     |
 
 ### Artifacts
-| Method | Route                    | Description                          | Auth |
-|--------|--------------------------|--------------------------------------|------|
-| GET    | /v1/artifacts        | List with filters/pagination.        | No   |
-| GET    | /v1/artifacts/:id    | Details by ID.                       | No   |
-| POST   | /v1/artifacts        | Create artifact.                     | Yes (admin) |
-| PUT    | /v1/artifacts/:id    | Update artifact.                     | Yes (admin) |
-| DELETE | /v1/artifacts/:id    | Delete artifact.                     | Yes (admin) |
 
-Supported query params: `name`, `rarity`, `region`, `releaseDate`, `versionAdded`, `page`, `limit`, `sortBy`, `sortOrder`.
+| Method | Endpoint            | Description            | Auth |
+| ------ | ------------------- | ---------------------- | ---- |
+| `GET`  | `/v1/artifacts`     | List all artifact sets | 🔑   |
+| `GET`  | `/v1/artifacts/:id` | Get artifact set by ID | 🔑   |
 
-For full documentation and examples, see the [official docs website](https://docs.teyvatapi.xyz/).
+**Query Parameters:**
 
-## Testing
+| Parameter   | Type    | Description            | Example             |
+| ----------- | ------- | ---------------------- | ------------------- |
+| `page`      | number  | Page number (1-1000)   | `?page=2`           |
+| `limit`     | number  | Items per page (1-100) | `?limit=10`         |
+| `domain`    | string  | Filter by region       | `?domain=Sanctum of Rainbow Spirits` |
+| `rarity`    | number  | Filter by rarity (4-5) | `?rarity=5`         |
+| `sortBy`    | string  | Sort field             | `?sortBy=name`      |
+| `sortOrder` | string  | Sort order (asc/desc)  | `?sortOrder=desc`   |
+| `details`   | boolean | Include full details   | `?details=true`     |
 
-Run the test suite to verify functionality:
-```bash
-npm test
-```
-Tests cover authentication, CRUD operations, validation, and security. Uses Jest and Supertest.
+### Assets
+
+| Method | Endpoint                 | Description          | Auth |
+| ------ | ------------------------ | -------------------- | ---- |
+| `GET`  | `/v1/assets/:type/:name` | Get character assets | 🔑   |
+
+**Asset Types:** `icon`, `card`, `splash`, `namecard`, `constellation`
+
+---
 
 ## Contributing
 
-Contributions welcome! Fork the repo, create a branch, and submit a PR. Ensure tests pass and follow the existing code style. For major changes, open an issue first.
+Contributions are welcome! Please read our [Contributing Guide](CONTRIBUTING.md) for details on:
+
+-   Code of Conduct
+-   Development setup
+-   Coding standards
+-   Pull request process
+
+---
 
 ## License
 
-Distributed under the MIT License — see [LICENSE.md](LICENSE.md).  
-All Genshin Impact-related intellectual property belongs to HoYoverse / Cognosphere; this project is unaffiliated.
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+All Genshin Impact-related intellectual property belongs to **HoYoverse / Cognosphere**. This project is community-made and unaffiliated.
+
+---
+
+<div align="center">
+
+**Made with ❤️ for the Genshin Impact community**
+
+[⬆ Back to Top](#teyvat-api)
+
+</div>

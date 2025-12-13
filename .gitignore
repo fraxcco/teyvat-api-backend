@@ -1,4 +1,22 @@
-/.env
-/dist
-/scripts
-/node_modules
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment files
+.env
+.env.test
+.env.local
+.env.development
+.env.production
+
+# Editors
+.vscode/
+.settings/
+
+# Testing
+coverage/
+
+# Others
+public/

@@ -1,60 +1,115 @@
 name: Bug Report
-description: Report a bug or unexpected behavior
+description: Report a bug or issue with the API
 title: "[Bug]: "
 labels: ["bug"]
+assignees:
+    - fraxcco
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Thanks for taking the time to report a bug! Please fill out the form below.
-  - type: textarea
-    id: description
-    attributes:
-      label: Bug Description
-      description: A clear and concise description of what the bug is.
-      placeholder: Describe the bug...
-    validations:
-      required: true
-  - type: textarea
-    id: steps
-    attributes:
-      label: Steps to Reproduce
-      description: Steps to reproduce the behavior
-      placeholder: |
-        1. Send request to '...'
-        2. With parameters '...'
-        3. See error
-    validations:
-      required: true
-  - type: textarea
-    id: expected
-    attributes:
-      label: Expected Behavior
-      description: What you expected to happen
-      placeholder: Describe what you expected...
-    validations:
-      required: true
-  - type: textarea
-    id: actual
-    attributes:
-      label: Actual Behavior
-      description: What actually happened
-      placeholder: Describe what actually happened...
-    validations:
-      required: true
-  - type: input
-    id: version
-    attributes:
-      label: API Version
-      description: Which version of the API are you using?
-      placeholder: e.g., v1
-    validations:
-      required: false
-  - type: textarea
-    id: context
-    attributes:
-      label: Additional Context
-      description: Add any other context about the problem here (screenshots, logs, etc.)
-      placeholder: Additional information...
-    validations:
-      required: false
+    - type: markdown
+      attributes:
+          value: |
+              Thanks for reporting a bug! Please fill out the form below to help us investigate.
+
+    - type: textarea
+      id: description
+      attributes:
+          label: Bug Description
+          description: A clear description of what the bug is
+          placeholder: When I request the /v1/characters endpoint, I receive...
+      validations:
+          required: true
+
+    - type: textarea
+      id: steps
+      attributes:
+          label: Steps to Reproduce
+          description: How can we reproduce this issue?
+          placeholder: |
+              1. Make a request to '...'
+              2. With headers '...'
+              3. See error
+      validations:
+          required: true
+
+    - type: textarea
+      id: expected
+      attributes:
+          label: Expected Behavior
+          description: What did you expect to happen?
+          placeholder: I expected to receive a list of characters...
+      validations:
+          required: true
+
+    - type: textarea
+      id: actual
+      attributes:
+          label: Actual Behavior
+          description: What actually happened?
+          placeholder: Instead I received an error...
+      validations:
+          required: true
+
+    - type: input
+      id: endpoint
+      attributes:
+          label: Endpoint
+          description: Which endpoint is affected?
+          placeholder: "GET /v1/characters"
+      validations:
+          required: true
+
+    - type: textarea
+      id: request
+      attributes:
+          label: Request Example
+          description: The request you made (redact any sensitive data)
+          placeholder: |
+              curl -X GET "https://api.teyvat.dev/v1/characters" \
+                -H "x-api-key: xxx"
+          render: bash
+      validations:
+          required: false
+
+    - type: textarea
+      id: response
+      attributes:
+          label: Response Received
+          description: The response you received from the API
+          placeholder: |
+              {
+                  "success": false,
+                  "error": { ... }
+              }
+          render: json
+      validations:
+          required: false
+
+    - type: dropdown
+      id: auth
+      attributes:
+          label: Authentication Method
+          description: How are you authenticating?
+          options:
+              - API Key
+              - JWT Token
+              - None / Public endpoint
+      validations:
+          required: true
+
+    - type: input
+      id: client
+      attributes:
+          label: Client / Library
+          description: What are you using to make requests?
+          placeholder: "curl, axios, fetch, Postman, etc."
+      validations:
+          required: false
+
+    - type: textarea
+      id: context
+      attributes:
+          label: Additional Context
+          description: Any other information that might help
+          placeholder: Additional details, screenshots, etc.
+      validations:
+          required: false

@@ -1,33 +1,76 @@
 name: Question
-description: Ask a question about the API
+description: Ask a question about using the API
 title: "[Question]: "
 labels: ["question"]
+assignees:
+    - fraxcco
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Have a question? Please check the [documentation](https://docs.teyvatapi.xyz/) first.
-  - type: textarea
-    id: question
-    attributes:
-      label: Your Question
-      description: What would you like to know?
-      placeholder: I would like to know...
-    validations:
-      required: true
-  - type: textarea
-    id: context
-    attributes:
-      label: Context
-      description: Provide any relevant context or what you've tried so far
-      placeholder: I'm trying to... and I've already tried...
-    validations:
-      required: false
-  - type: textarea
-    id: additional
-    attributes:
-      label: Additional Information
-      description: Any other relevant information
-      placeholder: Additional details...
-    validations:
-      required: false
+    - type: markdown
+      attributes:
+          value: |
+              Have a question about using the Teyvat API? Ask away!
+
+    - type: checkboxes
+      id: checklist
+      attributes:
+          label: Before asking
+          description: Please confirm the following
+          options:
+              - label: I have read the documentation
+                required: true
+              - label: I have searched existing issues for similar questions
+                required: true
+
+    - type: textarea
+      id: question
+      attributes:
+          label: Your Question
+          description: What would you like to know?
+          placeholder: How do I...
+      validations:
+          required: true
+
+    - type: textarea
+      id: tried
+      attributes:
+          label: What have you tried?
+          description: Describe what you've already attempted
+          placeholder: I tried to...
+      validations:
+          required: false
+
+    - type: dropdown
+      id: topic
+      attributes:
+          label: Topic
+          description: What is your question about?
+          options:
+              - Authentication (API keys, JWT)
+              - Endpoints
+              - Query parameters
+              - Response format
+              - Rate limiting
+              - Integration / SDK
+              - Other
+      validations:
+          required: true
+
+    - type: textarea
+      id: code
+      attributes:
+          label: Code Example
+          description: If relevant, share your code
+          placeholder: |
+              const response = await fetch('...');
+          render: javascript
+      validations:
+          required: false
+
+    - type: input
+      id: language
+      attributes:
+          label: Language / Framework
+          description: What programming language or framework are you using?
+          placeholder: "JavaScript, Python, Go, etc."
+      validations:
+          required: false
